@@ -10,7 +10,7 @@
 
 ### Clone the Repository
 ```bash
-git clone https://github.com/YOUR_USERNAME/mlops-linear-regression.git
+git clone https://github.com/Brijesh-001/mlops-linear-regression.git
 cd mlops-linear-regression
 ```
 ### Run Without Docker
