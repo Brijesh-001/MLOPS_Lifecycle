@@ -6,8 +6,17 @@
 - Streamlit UI
 - Docker containerization
 
-## Run Locally
+## How to Use This Project
+
+### Clone the Repository
 ```bash
+git clone https://github.com/YOUR_USERNAME/mlops-linear-regression.git
+cd mlops-linear-regression
+```
+### Run Without Docker
+```bash
+pip install -r requirements.txt
+python train.py
 streamlit run app.py
 ```
 
