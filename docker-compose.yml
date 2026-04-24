@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  streamlit-app:
+    image: mlops
+    build:
+      context: .
+      dockerfile: serve/Dockerfile
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./serve:/app/serve
+      - ./saved_models:/app/saved_models
+      - ./data:/app/data
+
+  mlflow:
+    image: python:3.10-slim
+    ports:
+      - "5000:5000"
+    command: >
+      bash -c "pip install mlflow && mlflow ui --host 0.0.0.0"

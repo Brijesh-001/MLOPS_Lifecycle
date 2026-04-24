@@ -4,3 +4,8 @@ scikit-learn
 joblib
 streamlit
 plotly
+xgboost
+mlflow
+optuna
+pytest
+flake8

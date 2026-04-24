@@ -7,9 +7,16 @@ import plotly.express as px
 # -----------------------------
 # LOAD MODEL FILES
 # -----------------------------
-model = joblib.load("model/model.pkl")
-scaler = joblib.load("model/scaler.pkl")
-feature_cols = joblib.load("model/features.pkl")
+import os
+
+# Set paths based on current directory to ensure it works properly
+base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+model_dir = os.path.join(base_dir, "saved_models")
+data_dir = os.path.join(base_dir, "data")
+
+model = joblib.load(os.path.join(model_dir, "model.pkl"))
+scaler = joblib.load(os.path.join(model_dir, "scaler.pkl"))
+feature_cols = joblib.load(os.path.join(model_dir, "features.pkl"))
 
 st.title("📱 Mobile Price Prediction")
 
@@ -75,7 +82,7 @@ if st.button("Predict Price"):
 # -----------------------------
 st.header("📊 Data Visualization")
 
-df = pd.read_csv("data/mobile_data.csv")
+df = pd.read_csv(os.path.join(data_dir, "mobile_data.csv"))
 
 # Minimal cleaning for plots
 df['Price'] = df['Price'].str.replace(',', '').astype(float)
